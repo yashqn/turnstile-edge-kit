@@ -11,12 +11,12 @@ permissions:
 
 jobs:
   add-to-project:
-    name: Add issue/PR to Open Vichar Platform (Project #3)
+    name: Add issue or PR to Open Vichar Project 3
     runs-on: ubuntu-latest
     env:
       HAS_PROJECT_TOKEN: ${{ secrets.PROJECT_TOKEN != '' }}
     steps:
-      - name: Add to GitHub Project #3 when PROJECT_TOKEN is configured
+      - name: Add to GitHub Project 3 when PROJECT_TOKEN is configured
         if: env.HAS_PROJECT_TOKEN == 'true'
         uses: actions/add-to-project@v2
         with:
@@ -25,4 +25,5 @@ jobs:
 
       - name: Note when PROJECT_TOKEN secret is not yet set
         if: env.HAS_PROJECT_TOKEN != 'true'
-        run: echo "Add a PAT with project scope as secret PROJECT_TOKEN to auto-sync new issues/PRs to Project #3."
+        run: |
+          echo "Add a PAT with project scope as secret PROJECT_TOKEN to auto-sync new issues and PRs to Project 3."
