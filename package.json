@@ -1,0 +1,93 @@
+{
+  "name": "turnstile-edge-kit",
+  "version": "0.1.0",
+  "description": "Fail-closed Cloudflare Turnstile Siteverify toolkit for edge/Node runtimes with Hono helper and framework-agnostic React 18/19 widget.",
+  "keywords": [
+    "cloudflare",
+    "turnstile",
+    "cloudflare-turnstile",
+    "cloudflare-workers",
+    "siteverify",
+    "captcha",
+    "bot-protection",
+    "react",
+    "hono",
+    "zero-dependency"
+  ],
+  "homepage": "https://github.com/yashqn/turnstile-edge-kit#readme",
+  "bugs": {
+    "url": "https://github.com/yashqn/turnstile-edge-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashqn/turnstile-edge-kit.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Yash Kaushik",
+    "url": "https://github.com/yashqn"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "import": "./dist/hono.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then((fs) => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "pack:smoke": "node scripts/pack-smoke.mjs",
+    "check": "npm run typecheck && npm run format:check && npm run lint && npm run test && npm run build && npm run pack:smoke",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.0",
+    "@vitest/coverage-v8": "^5.0.3",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "react": "^19.1.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.0.3"
+  }
+}
