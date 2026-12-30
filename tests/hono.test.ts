@@ -19,7 +19,7 @@ describe("verifyHonoTurnstile", () => {
       return Promise.resolve(
         Response.json({
           success: true,
-          hostname: "open-vichar.pages.dev",
+          hostname: "app.example.com",
           action: "signup",
         }),
       );
@@ -29,13 +29,13 @@ describe("verifyHonoTurnstile", () => {
       secret: "secret-key",
       token: "token-abc",
       expectedAction: "signup",
-      expectedHostnames: "open-vichar.pages.dev",
+      expectedHostnames: "app.example.com",
       fetch: fetchMock,
     });
 
     expect(result).toEqual({
       ok: true,
-      hostname: "open-vichar.pages.dev",
+      hostname: "app.example.com",
       action: "signup",
     });
   });

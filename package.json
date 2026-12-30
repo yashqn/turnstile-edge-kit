@@ -1,6 +1,6 @@
 {
   "name": "turnstile-edge-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fail-closed Cloudflare Turnstile Siteverify toolkit for edge/Node runtimes with Hono helper and framework-agnostic React 18/19 widget.",
   "keywords": [
     "cloudflare",
