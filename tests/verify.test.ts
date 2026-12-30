@@ -86,7 +86,7 @@ describe("verifyTurnstileToken", () => {
       return Promise.resolve(
         Response.json({
           success: true,
-          hostname: "Open-Vichar.Pages.Dev",
+          hostname: "App.Example.Com",
           action: "login",
           cdata: "session-42",
           challenge_ts: "2026-12-28T10:00:00Z",
@@ -98,7 +98,7 @@ describe("verifyTurnstileToken", () => {
       secret: "live-secret",
       token: "valid-token-123",
       expectedAction: "login",
-      expectedHostnames: "open-vichar.pages.dev,open-vichar-admin.pages.dev",
+      expectedHostnames: "app.example.com,admin.example.com",
       expectedCdata: "session-42",
       remoteIp: "203.0.113.5",
       idempotencyKey: "idem-1",
@@ -107,7 +107,7 @@ describe("verifyTurnstileToken", () => {
 
     expect(res).toEqual({
       ok: true,
-      hostname: "open-vichar.pages.dev",
+      hostname: "app.example.com",
       action: "login",
       cdata: "session-42",
       challengeTs: "2026-12-28T10:00:00Z",
